@@ -207,6 +207,15 @@ jobs:
         working-directory: packages/api-client
         run: bun install
 
+      - name: Remove expo-dev-client for E2E build
+        working-directory: frontend-mobile
+        run: |
+          # Remove expo-dev-client from package.json BEFORE install
+          # This package interferes with Maestro testing - its native code
+          # tries to connect to a dev server that doesn't exist in CI
+          cat package.json | jq 'del(.dependencies["expo-dev-client"])' > package.json.tmp
+          mv package.json.tmp package.json
+
       - name: Install mobile dependencies
         working-directory: frontend-mobile
         run: bun install
@@ -340,6 +349,15 @@ jobs:
       - name: Install api-client dependencies
         working-directory: packages/api-client
         run: bun install
+
+      - name: Remove expo-dev-client for E2E build
+        working-directory: frontend-mobile
+        run: |
+          # Remove expo-dev-client from package.json BEFORE install
+          # This package interferes with Maestro testing - its native code
+          # tries to connect to a dev server that doesn't exist in CI
+          cat package.json | jq 'del(.dependencies["expo-dev-client"])' > package.json.tmp
+          mv package.json.tmp package.json
 
       - name: Install mobile dependencies
         working-directory: frontend-mobile
