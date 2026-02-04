@@ -21,14 +21,14 @@
     "test:unit": "jest --testPathPattern=test/unit",
     "test:integration": "jest --testPathPattern=test/integration --runInBand",
     "test:e2e": "jest --testPathPattern=test/e2e --runInBand",
-    "test:all": "npm run test:unit && npm run test:integration && npm run test:e2e",
+    "test:all": "bun run test:unit && bun run test:integration && bun run test:e2e",
     "test:legacy:sse": "node test/test_sse_claude_desktop.js",
     "test:legacy:e2e": "node test/test_e2e_claude_desktop.js",
     "test:legacy:stdio": "node test/test_claude_desktop.js",
     "test:legacy:oauth": "node test/test_oauth_flow.js",
     "test:legacy:tools": "node test/test_tools_list.js",
-    "inspect": "npx @modelcontextprotocol/inspector node dist/cli.js",
-    "inspect:cli": "npx @modelcontextprotocol/inspector --cli node dist/cli.js"
+    "inspect": "bunx @modelcontextprotocol/inspector node dist/cli.js",
+    "inspect:cli": "bunx @modelcontextprotocol/inspector --cli node dist/cli.js"
   },
   "keywords": [
     "mcp",
