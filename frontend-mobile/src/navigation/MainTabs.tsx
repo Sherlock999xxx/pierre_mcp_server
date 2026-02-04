@@ -190,7 +190,7 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
     ChatTab: { icon: 'message-circle', label: 'Chat' },
     CoachesTab: { icon: 'award', label: 'Coaches' },
     DiscoverTab: { icon: 'compass', label: 'Discover' },
-    SocialTab: { icon: 'users', label: 'Social' },
+    SocialTab: { icon: 'zap', label: 'Insights' },
     SettingsTab: { icon: 'settings', label: 'Settings' },
   };
 
