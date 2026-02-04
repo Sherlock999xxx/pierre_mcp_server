@@ -103,7 +103,8 @@ export function linkifyUrls(text: string): string {
   const markdownLinkRegex = /\[(https?:\/\/[^\]]+)\]\((https?:\/\/[^)]+)\)/g;
 
   // First, replace existing markdown links that have URL as text with friendly names
-  let result = text.replace(markdownLinkRegex, (_match, _linkText, href) => {
+  let result = text.replace(markdownLinkRegex, (...groups: string[]) => {
+    const href = groups[2];
     return `[${getFriendlyUrlName(href)}](${href})`;
   });
 

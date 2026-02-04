@@ -17,7 +17,6 @@
         "@pierre/domain-utils": "*",
         "@pierre/shared-constants": "*",
         "@pierre/shared-types": "*",
-        "@pierre/ui-logic": "*",
         "@tailwindcss/forms": "^0.5.10",
         "@tailwindcss/typography": "^0.5.19",
         "@tanstack/react-query": "^5.80.7",
@@ -69,7 +68,6 @@
         "@pierre/chat-utils": "file:../packages/chat-utils",
         "@pierre/domain-utils": "file:../packages/domain-utils",
         "@pierre/shared-types": "file:../packages/shared-types",
-        "@pierre/ui-logic": "file:../packages/ui-logic",
         "@react-native-async-storage/async-storage": "^2.2.0",
         "@react-navigation/bottom-tabs": "^7.10.1",
         "@react-navigation/drawer": "^7.7.10",
@@ -175,6 +173,7 @@
       "version": "1.0.0",
       "devDependencies": {
         "typescript": "~5.8.3",
+        "vitest": "^2.1.8",
       },
     },
     "packages/shared-constants": {
@@ -202,8 +201,11 @@
       "name": "@pierre/ui-logic",
       "version": "1.0.0",
       "devDependencies": {
+        "@testing-library/react": "^16.3.0",
         "@types/react": "^18.2.0",
+        "jsdom": "^26.1.0",
         "react": "^18.2.0",
+        "react-dom": "^18.2.0",
         "typescript": "~5.8.3",
         "vitest": "^2.1.8",
       },

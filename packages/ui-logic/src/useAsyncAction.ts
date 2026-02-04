@@ -1,7 +1,7 @@
 // ABOUTME: Headless async action hook for loading/error/success state management
 // ABOUTME: Shared logic for async operations across web and mobile
 
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 
 /**
  * State of an async action
@@ -81,6 +81,15 @@ export function useAsyncAction<TResult, TError = Error>({
   const [result, setResult] = useState<TResult | null>(null);
   const [error, setError] = useState<TError | null>(null);
   const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isLoadingRef = useRef(false);
+
+  // Keep refs in sync with latest callback props to avoid stale closures
+  const actionRef = useRef(action);
+  const onSuccessRef = useRef(onSuccess);
+  const onErrorRef = useRef(onError);
+  useEffect(() => { actionRef.current = action; }, [action]);
+  useEffect(() => { onSuccessRef.current = onSuccess; }, [onSuccess]);
+  useEffect(() => { onErrorRef.current = onError; }, [onError]);
 
   const clearResetTimeout = useCallback(() => {
     if (resetTimeoutRef.current) {
@@ -91,6 +100,7 @@ export function useAsyncAction<TResult, TError = Error>({
 
   const reset = useCallback(() => {
     clearResetTimeout();
+    isLoadingRef.current = false;
     setState('idle');
     setResult(null);
     setError(null);
@@ -104,31 +114,34 @@ export function useAsyncAction<TResult, TError = Error>({
   }, [clearResetTimeout, reset]);
 
   const execute = useCallback(async (): Promise<TResult | null> => {
-    // Prevent duplicate executions
-    if (state === 'loading') {
+    // Prevent duplicate executions using ref to avoid stale closure on state
+    if (isLoadingRef.current) {
       return null;
     }
 
+    isLoadingRef.current = true;
     clearResetTimeout();
     setState('loading');
     setError(null);
 
     try {
-      const actionResult = await action();
+      const actionResult = await actionRef.current();
       setResult(actionResult);
       setState('success');
-      onSuccess?.(actionResult);
+      isLoadingRef.current = false;
+      onSuccessRef.current?.(actionResult);
       scheduleReset(successResetDelay);
       return actionResult;
     } catch (e) {
       const actionError = e as TError;
       setError(actionError);
       setState('error');
-      onError?.(actionError);
+      isLoadingRef.current = false;
+      onErrorRef.current?.(actionError);
       scheduleReset(errorResetDelay);
       return null;
     }
-  }, [action, onSuccess, onError, state, clearResetTimeout, scheduleReset, successResetDelay, errorResetDelay]);
+  }, [clearResetTimeout, scheduleReset, successResetDelay, errorResetDelay]);
 
   return {
     state,
