@@ -21,7 +21,7 @@
 //! `StreamChunk` values. The SSE framing (line buffering, `data:` prefix stripping,
 //! `[DONE]` detection) is handled once here.
 //!
-//! ```rust,ignore
+//! ```text
 //! let stream = create_sse_stream(
 //!     response.bytes_stream(),
 //!     |json_str| { /* parse provider-specific JSON */ },

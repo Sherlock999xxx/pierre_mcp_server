@@ -4,6 +4,8 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Copyright (c) 2025 Pierre Fitness Intelligence
 
+#![allow(missing_docs)]
+
 use bytes::Bytes;
 use futures_util::{stream, StreamExt};
 use pierre_mcp_server::errors::AppError;
