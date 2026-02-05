@@ -1,7 +1,7 @@
 # ABOUTME: Helper flow to navigate from any screen to My Coaches
 # ABOUTME: Uses drawer navigation to reach the Coach Library screen
 
-appId: com.asyncio.pierre
+appId: com.pierre.fitness
 
 ---
 # Open the drawer menu

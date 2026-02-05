@@ -1,7 +1,7 @@
 # ABOUTME: Helper flow to navigate from any screen to Discover (Store)
 # ABOUTME: Uses drawer navigation to reach the Store screen
 
-appId: com.asyncio.pierre
+appId: com.pierre.fitness
 
 ---
 # Open the drawer menu
