@@ -18,8 +18,8 @@ appId: com.pierre.fitness
 - assertVisible:
     id: "coach-library-screen"
 
-# Test: should show My Coaches title
-- assertVisible: "My Coaches"
+# Test: should show Coaches title
+- assertVisible: "Coaches"
 
 # Test: should show category filters
 - assertVisible: "All"

@@ -10,10 +10,9 @@ appId: com.pierre.fitness
 - runFlow:
     file: ../helpers/login.yaml
 
-# Navigate to feed
+# Navigate to feed via Insights tab
 - tapOn:
-    id: "drawer-toggle"
-- tapOn: "Feed"
+    id: "tab-insights"
 - extendedWaitUntil:
     visible:
       id: "social-feed-screen"

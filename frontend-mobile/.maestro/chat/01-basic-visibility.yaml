@@ -20,7 +20,7 @@ appId: com.pierre.fitness
 
 # Test: should show header elements with proper visibility (safe area handling)
 - assertVisible:
-    id: "menu-button"
+    id: "history-button"
 - assertVisible:
     id: "chat-title"
 - assertVisible:

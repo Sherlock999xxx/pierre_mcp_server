@@ -1,5 +1,5 @@
-# ABOUTME: Test opening navigation drawer from chat
-# ABOUTME: Converted from chat.test.js "should open navigation drawer"
+# ABOUTME: Test opening conversation history from chat
+# ABOUTME: Converted from chat.test.js "should open navigation drawer" - tests history-button
 
 appId: com.pierre.fitness
 
@@ -10,12 +10,12 @@ appId: com.pierre.fitness
 - runFlow:
     file: ../helpers/login.yaml
 
-# Test: should open navigation drawer
+# Test: should open conversation history via history button
 - tapOn:
-    id: "menu-button"
+    id: "history-button"
 
-# Should see drawer content
+# Should see conversations screen
 - extendedWaitUntil:
     visible:
-      text: "Recent Conversations"
+      text: "Conversations"
     timeout: 3000

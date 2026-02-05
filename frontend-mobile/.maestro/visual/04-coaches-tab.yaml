@@ -14,20 +14,20 @@ appId: com.pierre.fitness
 - runFlow:
     when:
       visible:
-        id: "coaches-tab"
+        id: "tab-coaches"
     commands:
       - tapOn:
-          id: "coaches-tab"
+          id: "tab-coaches"
       - extendedWaitUntil:
           visible:
-            id: "coaches-screen"
+            id: "coach-library-screen"
           timeout: 5000
 
-# If no tab, navigate via drawer
+# If no tab, navigate via helper
 - runFlow:
     when:
       notVisible:
-        id: "coaches-tab"
+        id: "tab-coaches"
     commands:
       - runFlow:
           file: ../helpers/navigate-to-coaches.yaml

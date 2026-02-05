@@ -10,12 +10,12 @@ appId: com.pierre.fitness
 - runFlow:
     file: ../helpers/login.yaml
 
-# Navigate to Social Settings via drawer
+# Navigate to Social Settings via Settings tab
 - tapOn:
-    id: "drawer-toggle"
+    id: "tab-settings"
 - extendedWaitUntil:
     visible:
-      text: "Social Settings"
+      id: "settings-screen"
     timeout: 5000
 - tapOn: "Social Settings"
 - extendedWaitUntil:

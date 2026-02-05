@@ -10,14 +10,9 @@ appId: com.pierre.fitness
 - runFlow:
     file: ../helpers/login.yaml
 
-# Navigate to store via drawer
+# Navigate to store via Discover tab
 - tapOn:
-    id: "drawer-toggle"
-- extendedWaitUntil:
-    visible:
-      text: "Store"
-    timeout: 5000
-- tapOn: "Store"
+    id: "tab-discover"
 
 # Test: store - displays coach grid
 - extendedWaitUntil:

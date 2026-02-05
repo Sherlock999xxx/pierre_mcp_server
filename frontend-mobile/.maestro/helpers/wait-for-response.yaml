@@ -4,14 +4,14 @@
 appId: com.pierre.fitness
 
 ---
-# Wait for thinking indicator to appear
+# Wait for thinking indicator to appear (animated dots)
 - extendedWaitUntil:
     visible:
-      text: "Pierre is thinking..."
+      id: "thinking-indicator"
     timeout: 5000
 
 # Wait for thinking indicator to disappear (response received)
 - extendedWaitUntil:
     notVisible:
-      text: "Pierre is thinking..."
+      id: "thinking-indicator"
     timeout: 30000

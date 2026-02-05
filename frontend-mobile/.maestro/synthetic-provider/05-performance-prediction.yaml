@@ -24,7 +24,7 @@ appId: com.pierre.fitness
 # Wait for response (longer timeout for complex prediction)
 - extendedWaitUntil:
     notVisible:
-      text: "Pierre is thinking..."
+      id: "thinking-indicator"
     timeout: 45000
 
 - assertVisible:

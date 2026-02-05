@@ -10,14 +10,14 @@ appId: com.pierre.fitness
 - runFlow:
     file: ../helpers/login.yaml
 
-# Navigate to Friends via drawer
+# Navigate to Friends via Insights tab then Find Friends
 - tapOn:
-    id: "drawer-toggle"
+    id: "tab-insights"
 - extendedWaitUntil:
     visible:
-      text: "Friends"
+      id: "social-feed-screen"
     timeout: 5000
-- tapOn: "Friends"
+- tapOn: "Find Friends"
 - extendedWaitUntil:
     visible:
       id: "friends-screen"

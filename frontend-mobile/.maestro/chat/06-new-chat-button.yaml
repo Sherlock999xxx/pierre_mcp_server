@@ -20,11 +20,11 @@ appId: com.pierre.fitness
 # Wait for response to complete
 - extendedWaitUntil:
     visible:
-      text: "Pierre is thinking..."
+      id: "thinking-indicator"
     timeout: 5000
 - extendedWaitUntil:
     notVisible:
-      text: "Pierre is thinking..."
+      id: "thinking-indicator"
     timeout: 30000
 
 # Now create new chat

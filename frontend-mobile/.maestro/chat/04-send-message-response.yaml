@@ -21,13 +21,13 @@ appId: com.pierre.fitness
 - tapOn:
     id: "send-button"
 
-# Wait for response (Pierre thinking indicator should appear then disappear)
+# Wait for response (thinking indicator should appear then disappear)
 - extendedWaitUntil:
     visible:
-      text: "Pierre is thinking..."
+      id: "thinking-indicator"
     timeout: 5000
 
 - extendedWaitUntil:
     notVisible:
-      text: "Pierre is thinking..."
+      id: "thinking-indicator"
     timeout: 30000
