@@ -134,3 +134,39 @@ pub const LIST_YOGA_POSES: &str = "list_yoga_poses";
 pub const GET_YOGA_POSE: &str = "get_yoga_pose";
 /// Tool identifier for suggesting a yoga sequence
 pub const SUGGEST_YOGA_SEQUENCE: &str = "suggest_yoga_sequence";
+
+/// Tools visible in `tools/list` for unauthenticated MCP clients.
+///
+/// These tools describe Pierre's core capabilities so that MCP clients (e.g. Claude Desktop)
+/// can discover what Pierre offers. Calling most of these tools still requires authentication;
+/// this list only controls discovery visibility, not execution authorization.
+///
+/// Excluded from public discovery:
+/// - Connection management tools (manage OAuth tokens — sensitive)
+/// - Admin tools (`admin_*` prefix)
+/// - Write/mutation tools (`set_goal`, `save_recipe`, `update_*`, `delete_*`, etc.)
+/// - Future social/friends/insights tools
+pub const PUBLIC_DISCOVERY_TOOLS: &[&str] = &[
+    // Core data retrieval
+    GET_ACTIVITIES,
+    GET_ATHLETE,
+    GET_STATS,
+    GET_ACTIVITY_INTELLIGENCE,
+    // Analytics (read-only analysis)
+    ANALYZE_ACTIVITY,
+    CALCULATE_METRICS,
+    ANALYZE_PERFORMANCE_TRENDS,
+    COMPARE_ACTIVITIES,
+    DETECT_PATTERNS,
+    // Goal suggestions (read-only)
+    SUGGEST_GOALS,
+    // Nutrition (read-only)
+    "calculate_daily_nutrition",
+    "search_food",
+    "get_food_details",
+    "analyze_meal_nutrition",
+    // Configuration (catalog and profiles are auth-exempt per ToolId::requires_auth)
+    "get_configuration_catalog",
+    "get_configuration_profiles",
+    "validate_configuration",
+];

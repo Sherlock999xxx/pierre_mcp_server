@@ -219,6 +219,40 @@ impl ToolRegistry {
         self.list_schemas_for_role(true)
     }
 
+    /// List schemas for tools whose names appear in the given set
+    ///
+    /// Only returns schemas for tools that are both in `allowed_names` and
+    /// registered in the registry. Tools not in the registry are silently skipped.
+    #[must_use]
+    pub fn list_schemas_by_names(&self, allowed_names: &[&str]) -> Vec<ToolSchema> {
+        self.tools
+            .iter()
+            .filter(|(name, _)| allowed_names.contains(&name.as_str()))
+            .map(|(_, tool)| ToolSchema {
+                name: tool.name().to_owned(),
+                description: tool.description().to_owned(),
+                input_schema: tool.input_schema(),
+            })
+            .collect()
+    }
+
+    /// List schemas for tools whose names appear in the given string set
+    ///
+    /// Same as `list_schemas_by_names` but accepts owned String references,
+    /// useful when filtering against dynamic sets (e.g. from `ToolSelectionService`).
+    #[must_use]
+    pub fn list_schemas_by_name_set(&self, allowed_names: &[String]) -> Vec<ToolSchema> {
+        self.tools
+            .iter()
+            .filter(|(name, _)| allowed_names.iter().any(|n| n == name.as_str()))
+            .map(|(_, tool)| ToolSchema {
+                name: tool.name().to_owned(),
+                description: tool.description().to_owned(),
+                input_schema: tool.input_schema(),
+            })
+            .collect()
+    }
+
     /// Filter tools by capabilities
     #[must_use]
     pub fn filter_by_capabilities(&self, required: ToolCapabilities) -> Vec<&Arc<dyn McpTool>> {
