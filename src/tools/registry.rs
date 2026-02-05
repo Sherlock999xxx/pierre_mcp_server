@@ -253,6 +253,27 @@ impl ToolRegistry {
             .collect()
     }
 
+    /// List schemas for non-admin tools NOT present in the given catalog name set
+    ///
+    /// Returns tools registered via feature flags (coaches, mobility, etc.) that
+    /// are not tracked by `tool_catalog`. This prevents feature-flag tools from
+    /// disappearing for authenticated users when `ToolSelectionService` is used.
+    #[must_use]
+    pub fn uncatalogued_user_schemas(&self, catalogued_names: &[String]) -> Vec<ToolSchema> {
+        self.tools
+            .iter()
+            .filter(|(name, tool)| {
+                !catalogued_names.iter().any(|n| n == name.as_str())
+                    && !tool.capabilities().is_admin_only()
+            })
+            .map(|(_, tool)| ToolSchema {
+                name: tool.name().to_owned(),
+                description: tool.description().to_owned(),
+                input_schema: tool.input_schema(),
+            })
+            .collect()
+    }
+
     /// Filter tools by capabilities
     #[must_use]
     pub fn filter_by_capabilities(&self, required: ToolCapabilities) -> Vec<&Arc<dyn McpTool>> {

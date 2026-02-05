@@ -299,25 +299,54 @@ impl McpRequestProcessor {
             .list_schemas_by_names(PUBLIC_DISCOVERY_TOOLS)
     }
 
-    /// Get tenant-filtered tool schemas using `ToolSelectionService`
+    /// Get tenant-filtered tool schemas for non-admin users
     ///
-    /// Cross-references enabled tools from the selection service with
-    /// the registry's actual tool schemas (which have full JSON schema definitions).
+    /// Combines two sources to build the tool list:
+    /// 1. Enabled tools from `ToolSelectionService` (catalog-based, tenant-aware)
+    /// 2. Uncatalogued tools from the registry (feature-flag tools like coaches/mobility)
+    ///
+    /// Admin-only tools are excluded in both paths to prevent non-admin users
+    /// from seeing them even if they appear in the catalog.
     async fn tenant_filtered_tools(&self, tenant_id: uuid::Uuid) -> Vec<ToolSchema> {
         match self
             .resources
             .tool_selection
-            .get_enabled_tools(tenant_id)
+            .get_effective_tools(tenant_id)
             .await
         {
-            Ok(enabled_tools) => {
-                let enabled_names: Vec<String> =
-                    enabled_tools.into_iter().map(|t| t.tool_name).collect();
-                // Filter registry schemas to only include enabled tools (non-admin)
-                // Registry has the full JSON schema, ToolSelectionService has the enable/disable state
-                self.resources
+            Ok(all_effective_tools) => {
+                // Separate enabled tool names from full catalog for uncatalogued detection
+                let enabled_names: Vec<String> = all_effective_tools
+                    .iter()
+                    .filter(|t| t.is_enabled)
+                    .map(|t| t.tool_name.clone())
+                    .collect();
+                let all_catalogued_names: Vec<String> = all_effective_tools
+                    .into_iter()
+                    .map(|t| t.tool_name)
+                    .collect();
+
+                // Get catalog-based enabled tools, filtered to non-admin only
+                let mut schemas = self
+                    .resources
                     .tool_registry
-                    .list_schemas_by_name_set(&enabled_names)
+                    .list_schemas_by_name_set(&enabled_names);
+                schemas.retain(|s| {
+                    self.resources
+                        .tool_registry
+                        .get(&s.name)
+                        .is_none_or(|tool| !tool.capabilities().is_admin_only())
+                });
+
+                // Include feature-flag tools not tracked by tool_catalog (coaches, mobility, etc.)
+                // Uses all_catalogued_names so disabled-in-catalog tools aren't re-added
+                let uncatalogued = self
+                    .resources
+                    .tool_registry
+                    .uncatalogued_user_schemas(&all_catalogued_names);
+                schemas.extend(uncatalogued);
+
+                schemas
             }
             Err(e) => {
                 warn!(
