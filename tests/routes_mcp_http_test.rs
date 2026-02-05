@@ -667,3 +667,102 @@ async fn test_tools_list_invalid_token_falls_back_to_public() {
         "connect_provider should not appear with invalid token"
     );
 }
+
+#[tokio::test]
+async fn test_tools_list_admin_user_sees_all_tools_including_admin() {
+    let setup = McpTestSetup::new().await.expect("Setup failed");
+    let routes = setup.routes();
+
+    // McpTestSetup creates an owner user, which has admin privileges
+    let mcp_request = json!({
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/list",
+        "params": {}
+    });
+
+    let response = AxumTestRequest::post("/mcp")
+        .header("authorization", &setup.auth_header())
+        .json(&mcp_request)
+        .send(routes)
+        .await;
+
+    assert_eq!(response.status(), 200);
+
+    let body: serde_json::Value = response.json();
+    let tools = body["result"]["tools"]
+        .as_array()
+        .expect("tools should be an array");
+
+    let tool_names: Vec<&str> = tools.iter().filter_map(|t| t["name"].as_str()).collect();
+
+    // Admin user should see admin tools
+    assert!(
+        tool_names.iter().any(|n| n.starts_with("admin_")),
+        "Admin user should see admin tools in tools/list, got: {:?}",
+        tool_names
+    );
+
+    // Admin user should also see all non-admin tools
+    assert!(
+        tool_names.contains(&"get_activities"),
+        "Admin should see get_activities"
+    );
+    assert!(
+        tool_names.contains(&"connect_provider"),
+        "Admin should see connect_provider"
+    );
+
+    // Admin should see more tools than the public set
+    assert!(
+        tool_names.len() > PUBLIC_DISCOVERY_TOOLS.len(),
+        "Admin should see more tools ({}) than public discovery ({})",
+        tool_names.len(),
+        PUBLIC_DISCOVERY_TOOLS.len()
+    );
+}
+
+#[tokio::test]
+async fn test_tools_list_params_token_auth_path() {
+    let setup = McpTestSetup::new().await.expect("Setup failed");
+    let routes = setup.routes();
+
+    // Send token via params.token instead of Authorization header
+    let mcp_request = json!({
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/list",
+        "params": {
+            "token": setup.jwt_token
+        }
+    });
+
+    // No Authorization header - token is in params
+    let response = AxumTestRequest::post("/mcp")
+        .json(&mcp_request)
+        .send(routes)
+        .await;
+
+    assert_eq!(response.status(), 200);
+
+    let body: serde_json::Value = response.json();
+    let tools = body["result"]["tools"]
+        .as_array()
+        .expect("tools should be an array");
+
+    let tool_names: Vec<&str> = tools.iter().filter_map(|t| t["name"].as_str()).collect();
+
+    // params.token auth should return authenticated tool set (more than public)
+    assert!(
+        tool_names.len() > PUBLIC_DISCOVERY_TOOLS.len(),
+        "params.token auth should return more tools ({}) than public discovery ({})",
+        tool_names.len(),
+        PUBLIC_DISCOVERY_TOOLS.len()
+    );
+
+    // Should include tools that are NOT in the public set (e.g. connection management)
+    assert!(
+        tool_names.contains(&"connect_provider"),
+        "params.token auth should include connect_provider"
+    );
+}

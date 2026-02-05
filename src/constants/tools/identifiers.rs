@@ -61,6 +61,22 @@ pub const GENERATE_RECOMMENDATIONS: &str = "generate_recommendations";
 /// Tool identifier for goal suggestion functionality
 pub const SUGGEST_GOALS: &str = "suggest_goals";
 
+/// Nutrition analysis tools
+pub const CALCULATE_DAILY_NUTRITION: &str = "calculate_daily_nutrition";
+/// Tool identifier for searching food items
+pub const SEARCH_FOOD: &str = "search_food";
+/// Tool identifier for retrieving detailed food information
+pub const GET_FOOD_DETAILS: &str = "get_food_details";
+/// Tool identifier for analyzing meal nutrition
+pub const ANALYZE_MEAL_NUTRITION: &str = "analyze_meal_nutrition";
+
+/// Configuration tools
+pub const GET_CONFIGURATION_CATALOG: &str = "get_configuration_catalog";
+/// Tool identifier for retrieving configuration profiles
+pub const GET_CONFIGURATION_PROFILES: &str = "get_configuration_profiles";
+/// Tool identifier for validating configuration values
+pub const VALIDATE_CONFIGURATION: &str = "validate_configuration";
+
 /// Recipe management tools (Combat des Chefs)
 pub const GET_RECIPE_CONSTRAINTS: &str = "get_recipe_constraints";
 /// Tool identifier for listing user recipes
@@ -161,12 +177,12 @@ pub const PUBLIC_DISCOVERY_TOOLS: &[&str] = &[
     // Goal suggestions (read-only)
     SUGGEST_GOALS,
     // Nutrition (read-only)
-    "calculate_daily_nutrition",
-    "search_food",
-    "get_food_details",
-    "analyze_meal_nutrition",
+    CALCULATE_DAILY_NUTRITION,
+    SEARCH_FOOD,
+    GET_FOOD_DETAILS,
+    ANALYZE_MEAL_NUTRITION,
     // Configuration (catalog and profiles are auth-exempt per ToolId::requires_auth)
-    "get_configuration_catalog",
-    "get_configuration_profiles",
-    "validate_configuration",
+    GET_CONFIGURATION_CATALOG,
+    GET_CONFIGURATION_PROFILES,
+    VALIDATE_CONFIGURATION,
 ];
