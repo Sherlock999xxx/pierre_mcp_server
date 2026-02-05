@@ -41,10 +41,7 @@ appId: com.asyncio.pierre
       - assertVisible: "No Insights"
 
 # Test: feed - pull to refresh works
-- scroll:
-    element:
-      id: "feed-scroll-view"
-    direction: DOWN
+- scroll
 
 # Test: feed - share insight button visible
 - assertVisible:

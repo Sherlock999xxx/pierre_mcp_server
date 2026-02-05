@@ -16,15 +16,11 @@ appId: com.asyncio.pierre
 
 # Test: should refresh coaches on pull down
 # Scroll down first, then scroll up to trigger refresh
-- scroll:
-    element:
-      id: "coach-list"
-    direction: DOWN
+- scroll
 
-- scroll:
-    element:
-      id: "coach-list"
+- swipe:
     direction: UP
+    duration: 400
 
 # Wait for refresh to complete
 - extendedWaitUntil:
