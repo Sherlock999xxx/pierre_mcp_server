@@ -250,6 +250,14 @@ jobs:
           STRAVA_CLIENT_SECRET: "test_client_secret_ci"
           STRAVA_REDIRECT_URI: "http://localhost:8081/auth/strava/callback"
 
+      - name: Seed test user for Maestro tests
+        run: |
+          ./target/release/pierre-cli user create --email mobiletest@pierre.dev --password MobileTest123!
+        env:
+          DATABASE_URL: "sqlite:${{ github.workspace }}/data/maestro-test.db"
+          PIERRE_MASTER_ENCRYPTION_KEY: "rEFe91l6lqLahoyl9OSzum9dKa40VvV5RYj8bHGNTeo="
+          RUST_LOG: "warn"
+
       - name: List available simulators
         run: xcrun simctl list devices available
 
@@ -403,6 +411,14 @@ jobs:
           STRAVA_CLIENT_ID: "test_client_id_ci"
           STRAVA_CLIENT_SECRET: "test_client_secret_ci"
           STRAVA_REDIRECT_URI: "http://localhost:8081/auth/strava/callback"
+
+      - name: Seed test user for Maestro tests
+        run: |
+          ./target/release/pierre-cli user create --email mobiletest@pierre.dev --password MobileTest123!
+        env:
+          DATABASE_URL: "sqlite:${{ github.workspace }}/data/maestro-android-test.db"
+          PIERRE_MASTER_ENCRYPTION_KEY: "rEFe91l6lqLahoyl9OSzum9dKa40VvV5RYj8bHGNTeo="
+          RUST_LOG: "warn"
 
       - name: Enable KVM for Android emulator
         run: |
